@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriTech — Smarter Farming</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Nunito:wght@300;600;800&family=Montserrat:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --green1:#0b3d2e;
+      --green2:#1e5f3a;
+      --accent:#e6c85a;
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.06);
+      --radius:14px;
+      --accent-2:#3aa76a;
+      --shadow: 0 8px 30px rgba(6,20,10,0.45);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#162016;
+      background:linear-gradient(180deg, rgba(7,26,14,0.02), rgba(255,255,255,0.02));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+    }
+
+    /* ---------- NAVBAR ---------- */
+    header{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      z-index:1200;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(11,61,46,0.18), rgba(11,61,46,0.06));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      padding:14px 32px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    /* SVG logo */
+    .logo-wrap{
+      width:52px;
+      height:52px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:12px;
+      background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 6px 20px rgba(6,20,10,0.35), inset 0 1px 0 rgba(255,255,255,0.02);
+      transition:transform .5s ease, box-shadow .5s ease;
+    }
+    .logo-wrap:hover{ transform:rotate(-6deg) scale(1.06); box-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+
+    svg.leaf{
+      width:36px;
+      height:36px;
+      filter: drop-shadow(0 4px 8px rgba(34, 139, 34, 0.18));
+      transition: filter .6s ease;
+      transform-origin:center;
+      animation: glow 3s infinite alternate;
+    }
+    @keyframes glow {
+      from { filter: drop-shadow(0 6px 8px rgba(230,200,90,0.06)) drop-shadow(0 0 6px rgba(58,167,106,0.06)); transform: translateY(0); }
+      to { filter: drop-shadow(0 10px 18px rgba(230,200,90,0.12)) drop-shadow(0 0 18px rgba(58,167,106,0.12)); transform: translateY(-3px); }
+    }
+
+    .company-name{
+      font-family:"Merriweather", serif;
+      font-weight:900;
+      color:var(--accent);
+      font-size:20px;
+      letter-spacing:1px;
+      text-shadow: 0 2px 0 rgba(0,0,0,0.15);
+    }
+    .tagline{
+      font-size:11px;
+      color:rgba(255,255,255,0.85);
+      margin-top:2px;
+      font-family: "Montserrat", sans-serif;
+      color:#eaf3ea;
+      opacity:0.9;
+    }
+
+    nav.desktop{
+      display:flex;
+      gap:28px;
+      align-items:center;
+      font-weight:600;
+      color:rgba(255,255,255,0.92);
+      font-size:14px;
+    }
+    nav.desktop a{
+      text-decoration:none;
+      color:rgba(255,255,255,0.9);
+      padding:8px 6px;
+      border-radius:6px;
+    }
+    nav.desktop a:hover{ background: rgba(255,255,255,0.03); }
+
+    .cta{
+      background:transparent;
+      border:2px solid var(--accent);
+      padding:8px 14px;
+      border-radius:10px;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+    }
+    .cta:hover{ background:var(--accent); color:var(--green1); box-shadow: 0 6px 20px rgba(230,200,90,0.12); transform:translateY(-2px); }
+
+    /* Burger (mobile) */
+    .burger{
+      display:none;
+      width:44px;height:44px;border-radius:10px;
+      background:transparent;border:1px solid rgba(255,255,255,0.04);
+      align-items:center;justify-content:center;cursor:pointer;
+    }
+    .burger .bars{ width:18px; height:2px; background:#fff; position:relative; }
+    .burger .bars:before, .burger .bars:after { content:""; position:absolute; left:0; width:100%; height:100%; background:#fff; display:block; }
+    .burger .bars:before{ top:-6px } .burger .bars:after{ top:6px }
+
+    /* ---------- HERO ---------- */
+    .hero{
+      margin-top:84px;
+      min-height:76vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(6,19,14,0.65), rgba(6,19,14,0.55));
+      pointer-events:none;
+      mix-blend-mode:multiply;
+    }
+    .hero-bg{
+      position:absolute; inset:0; background-size:cover; background-position:center;
+      filter:contrast(0.7) saturate(0.85) brightness(0.6);
+      z-index:-1;
+      transition:transform 1s ease;
+    }
+
+    .hero-content{
+      text-align:center; color:#fff; max-width:1100px; padding:48px;
+    }
+    .hero h1{
+      font-family:"Merriweather", serif;
+      font-size:120px; margin:0;
+      letter-spacing:14px;
+      line-height:0.9;
+      font-weight:900;
+      color:rgba(255,255,255,0.96);
+      text-transform:uppercase;
+    }
+    .hero p.lead{
+      margin-top:18px; font-size:18px; color:rgba(255,255,255,0.9); letter-spacing:1px;
+    }
+    .hero .discover{
+      margin-top:36px;
+      background:var(--accent);
+      color:var(--green1);
+      border:none;
+      padding:14px 28px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 8px 30px rgba(230,200,90,0.16);
+    }
+    .hero .dots{ display:flex; gap:8px; justify-content:center; margin-top:18px; }
+    .dot{ width:12px;height:12px;border-radius:50%; background:rgba(255,255,255,0.22); display:inline-block; border: 2px solid rgba(255,255,255,0.05); }
+    .dot.active{ background:var(--accent); border-color:rgba(255,255,255,0.14); width:14px;height:14px; }
+
+    /* ---------- MAIN ---------- */
+    main{ margin-top:0; }
+
+    .container{
+      max-width:1180px;
+      margin: -40px auto 80px;
+      background:linear-gradient(180deg, rgba(255,255,255,1), rgba(245,249,244,1));
+      border-radius:18px;
+      padding:36px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro{
+      display:grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap:28px;
+      align-items:flex-start;
+      padding:36px 18px;
+    }
+    .intro h2{
+      font-family:"Poppins", sans-serif;
+      color:var(--green1);
+      font-size:34px; margin-bottom:12px;
+    }
+    .intro p{ color:var(--muted); line-height:1.6; }
+
+    /* ---------- Sections ---------- */
+    section.feature{
+      margin:48px 0;
+      padding:28px;
+      border-radius:14px;
+      background:linear-gradient(180deg, rgba(248,251,248,1), rgba(241,247,241,1));
+      box-shadow: 0 8px 30px rgba(6,20,10,0.03);
+    }
+    .feature-grid{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:24px;
+      align-items:start;
+    }
+
+    .feature h3{
+      font-family:"Montserrat", sans-serif;
+      font-weight:700;
+      color:var(--green2); font-size:24px;
+      margin-bottom:8px;
+    }
+    .feature .desc{ color:var(--muted); line-height:1.6; }
+
+    /* slideshow (fade) */
+    .slideshow{
+      position:relative;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 8px 30px rgba(6,20,10,0.06);
+      background:linear-gradient(180deg, rgba(255,255,255,0.75), rgba(246,250,246,0.95));
+    }
+    .slides{
+      position:relative;
+      width:100%; height:280px;
+    }
+    .slide{
+      position:absolute; inset:0; opacity:0; transition:opacity .9s ease;
+      background-size:cover; background-position:center;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .slide.show{ opacity:1; z-index:2; }
+
+    .slide-overlay{
+      position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,61,46,0.12), rgba(11,61,46,0.05));
+    }
+    .slide .caption{
+      position:absolute; bottom:18px; left:18px; color:#fff; z-index:4;
+      padding:8px 12px; border-radius:8px;
+      backdrop-filter: blur(4px);
+      background: rgba(0,0,0,0.25);
+      font-weight:600;
+    }
+    .slide-controls{
+      position:absolute; bottom:12px; right:12px; display:flex; gap:8px; z-index:5;
+    }
+    .sc-btn{ padding:6px 10px; border-radius:8px; cursor:pointer; font-weight:700; border:none; background:rgba(255,255,255,0.12); color:#fff; }
+
+    /* Upload box */
+    .upload-box{
+      border:2px dashed rgba(30,95,58,0.12);
+      padding:18px;
+      text-align:center;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.2));
+    }
+    .upload-box input[type=file]{ display:none; }
+    .upload-box .btn{ display:inline-block; margin-top:8px; padding:10px 16px; border-radius:10px; background:var(--green2); color:#fff; cursor:pointer; border:none; }
+    .preview-grid{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; justify-content:center; }
+    .preview-grid img{ width:88px; height:64px; object-fit:cover; border-radius:8px; border:2px solid rgba(0,0,0,0.06) }
+
+    /* Irrigation timer */
+    .timer{
+      display:flex; gap:12px; align-items:center; margin-top:12px;
+    }
+    .timer input[type=number]{ width:110px; padding:10px; border-radius:8px; border:1px solid rgba(0,0,0,0.06) }
+    .timer .play{ padding:10px 14px; border-radius:8px; cursor:pointer; border:none; background:var(--accent); color:var(--green1); font-weight:700; }
+
+    /* Market card */
+    .price-card{
+      padding:18px; border-radius:12px; background:linear-gradient(180deg,#fff,#fbfff7);
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      box-shadow: 0 8px 30px rgba(6,20,10,0.03);
+    }
+    .price-card .price{ font-family:"Poppins",sans-serif; font-weight:800; font-size:22px; color:var(--green2); }
+    .pay-btn{ padding:10px 14px; background:var(--green2); color:#fff; border-radius:10px; border:none; cursor:pointer; font-weight:700; }
+
+    /* Footer */
+    footer{ padding:28px; text-align:center; color:var(--muted); font-size:14px; }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .intro{ grid-template-columns:1fr; }
+      .feature-grid{ grid-template-columns: 1fr; }
+      .hero h1{ font-size:56px; letter-spacing:6px; }
+      nav.desktop{ display:none; }
+      .burger{ display:flex; }
+    }
+
+    /* mobile menu panel */
+    .mobile-menu{
+      position:fixed; top:78px; right:18px; width:240px; background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); border-radius:12px; padding:12px; box-shadow: 0 8px 30px rgba(6,20,10,0.35); display:none; z-index:1300;
+    }
+    .mobile-menu a{ display:block; color:#fff; padding:10px; text-decoration:none; border-radius:8px }
+    .mobile-menu a:hover{ background: rgba(255,255,255,0.03) }
+
+    /* modal */
+    .modal-backdrop{ position:fixed; inset:0; background:rgba(4,7,4,0.45); display:none; align-items:center; justify-content:center; z-index:2000; }
+    .modal{ background:#fff; width:420px; border-radius:12px; padding:18px; box-shadow:0 16px 60px rgba(0,0,0,0.45); }
+    .modal h4{ margin-top:0; font-family:"Merriweather",serif; color:var(--green2) }
+    .modal input[type=email]{ width:100%; padding:12px; border-radius:8px; border:1px solid rgba(0,0,0,0.08); margin-top:8px }
+    .google-btn{ display:flex; gap:8px; align-items:center; justify-content:center; padding:10px; border-radius:8px; border:1px solid #eee; cursor:pointer; background:#fff; }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="logo-wrap" aria-hidden="true">
+        <!-- SVG logo (leaf) with glowing transition -->
+        <svg class="leaf" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AgriTech logo">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#e6c85a"/>
+              <stop offset="1" stop-color="#3aa76a"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 40c8-12 20-20 38-18-14 10-22 20-22 30-10-6-16-8-16-12z" fill="url(#g1)" />
+          <path d="M28 8c6 6 6 14 4 26-6-2-10-6-14-10 4-6 6-12 10-16z" fill="#ffffff" opacity="0.06"/>
+        </svg>
+      </div>
+      <div>
+        <div class="company-name">AgriTech</div>
+        <div class="tagline">Smarter Farming • Savvy Decisions</div>
+      </div>
+    </div>
+
+    <!-- Desktop nav -->
+    <nav class="desktop" aria-label="Main Navigation">
+      <a href="#home">Home</a>
+      <a href="#crop">Crop Disease</a>
+      <a href="#irrigation">Irrigation</a>
+      <a href="#market">Market Trend</a>
+      <a href="#drone">Drone Input</a>
+      <a class="cta" id="getInTouch" href="#help">GET IN TOUCH</a>
+    </nav>
+
+    <!-- Burger -->
+    <button aria-label="Open menu" class="burger" id="burgerBtn">
+      <span class="bars"></span>
+    </button>
+
+    <!-- Mobile menu panel -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-hidden="true">
+      <a href="#home">Home</a>
+      <a href="#help">Help</a>
+      <a id="openLoginMobile" href="#">Login / Sign up</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg" style="background-image:url('https://cdn.analyticsvidhya.com/wp-content/uploads/2025/02/Agri-Bot-A-Multilingual-AI-Assistant-for-Farmers-using-AI-Agents-.webp')"></div>
+    <div class="hero-content">
+      <h1>AGRITECH</h1>
+      <p class="lead">AI-driven tools for better yields, smarter water use, and market-wise decisions.</p>
+      <button class="discover" onclick="document.getElementById('crop').scrollIntoView({behavior:'smooth'})">Discover</button>
+      <div class="dots" aria-hidden="true"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+  </section>
+
+  <!-- MAIN CARD -->
+  <main>
+    <div class="container">
+
+      <div class="intro">
+        <div>
+          <h2>AgriTech — Farm Ecology & Smart Tools</h2>
+          <p>We build farmer-friendly AI tools that detect crop disease, optimize irrigation, forecast market prices, and process drone imagery — all designed to be simple and actionable.</p>
+          <p style="color:var(--muted);font-size:14px">Contact: <strong style="color:var(--green2)">9925422552</strong> • Email: <strong style="color:var(--green2)">Agertech@gmail.com</strong> • WhatsApp: <strong style="color:var(--green2)">9922452252</strong></p>
+        </div>
+        <div style="text-align:center;">
+          <img src="https://d21aa2ghywi6oj.cloudfront.net/India_Agritech_Market_Trends_Copy_99ede2c191.webp" alt="Agri tech" style="width:100%; border-radius:12px; max-height:220px; object-fit:cover;">
+        </div>
+      </div>
+
+      <!-- CROP DISEASE -->
+      <section class="feature" id="crop" aria-labelledby="cropTitle">
+        <div class="feature-grid">
+          <div>
+            <h3 id="cropTitle">Crop Disease — Instant Detection</h3>
+            <p class="desc">Our AI-powered Crop Disease Detector instantly identifies diseases in your crops from a single photo, matching leaf patterns and symptoms to a large, continuously trained dataset.
+              It tells you the exact disease, severity level, and the most effective treatment steps — saving time and reducing guesswork.
+              Early detection means healthier yields and lower pesticide costs, because problems are caught before they spread.
+              The system is easy to use on any smartphone or web browser and gives clear, actionable advice tailored to your crop type.
+              Secure, privacy-respecting, and built for farmers — practical insights that help you protect produce and boost profits.</p>
+
+            <div style="margin-top:16px;">
+              <label style="font-weight:700; color:var(--green2);">Upload an image (photo or zip):</label>
+              <div class="upload-box" id="cropUpload">
+                <p>Drop an image here or</p>
+                <label class="btn" for="cropFile">Choose file</label>
+                <input id="cropFile" type="file" accept="image/*,application/zip">
+                <div class="preview-grid" id="cropPreview"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="slideshow" aria-live="polite">
+              <div class="slides" id="cropSlides">
+                <!-- slides added by JS -->
+              </div>
+              <div class="slide-controls">
+                <button class="sc-btn" data-target="prev" data-section="crop">Prev</button>
+                <button class="sc-btn" data-target="next" data-section="crop">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IRRIGATION CONTROL -->
+      <section class="feature" id="irrigation" aria-labelledby="irrTitle">
+        <div class="feature-grid">
+          <div>
+            <h3 id="irrTitle">Smart Irrigation Control</h3>
+            <p class="desc">Our Smart Irrigation Control System uses AI to determine exactly how much water your crops need, preventing both over-watering and under-watering.
+              It analyzes soil moisture, weather forecasts, crop type, and field conditions to deliver precise, data-driven watering recommendations.
+              This ensures healthier crops, improved yield, and significant water savings throughout the season.
+              Farmers can monitor and control irrigation easily through any smartphone or web dashboard.
+              Reliable, automated, and efficient — a modern solution designed to help you conserve water and maximize productivity.</p>
+
+            <div style="margin-top:16px;">
+              <label style="font-weight:700; color:var(--green2);">Upload a sensor image or data file:</label>
+              <div class="upload-box" id="irrUpload">
+                <p>Attach sensor screenshot or zipped sensor logs</p>
+                <label class="btn" for="irrFile">Choose file</label>
+                <input id="irrFile" type="file" accept="image/*,application/zip">
+                <div class="preview-grid" id="irrPreview"></div>
+              </div>
+
+              <div style="margin-top:12px;">
+                <label style="font-weight:700;color:var(--green2)">Irrigation Timer (minutes)</label>
+                <div class="timer">
+                  <input id="timerInput" type="number" min="1" value="10" aria-label="Irrigation duration in minutes">
+                  <button class="play" id="timerStart">Start</button>
+                  <button class="play" id="timerPause" style="background:#fff;border:1px solid rgba(0,0,0,0.06);color:var(--green2)">Pause</button>
+                  <div style="margin-left:8px;">
+                    <button class="play" data-min="5">5m</button>
+                    <button class="play" data-min="10">10m</button>
+                    <button class="play" data-min="30">30m</button>
+                  </div>
+                </div>
+                <div style="margin-top:8px;color:var(--muted)">Timer status: <span id="timerStatus">stopped</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="slideshow" aria-live="polite">
+              <div class="slides" id="irrSlides"></div>
+              <div class="slide-controls">
+                <button class="sc-btn" data-target="prev" data-section="irr">Prev</button>
+                <button class="sc-btn" data-target="next" data-section="irr">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARKET PRICE TREND -->
+      <section class="feature" id="market" aria-labelledby="marketTitle">
+        <div class="feature-grid">
+          <div>
+            <h3 id="marketTitle">Market Price Trend — India</h3>
+            <p class="desc">Our Market Price Trend module uses AI to track and forecast crop prices across India’s major markets, providing farmers with real-time and historical insights.
+              It analyzes demand-supply patterns, seasonal changes, and mandi price fluctuations to predict the best time to sell or store your produce.
+              To support farmers, the model is offered at an affordable starting price of ₹499 per month, giving full access to price alerts, trend predictions, and crop-wise analytics.
+              The platform is simple to use on both mobile and web, with clear charts and personalized updates for your selected crops.</p>
+
+            <div style="margin-top:16px;">
+              <div class="price-card">
+                <div>
+                  <div class="price">₹499 / month</div>
+                  <div style="color:var(--muted); font-size:13px">Full access to price alerts & predictions</div>
+                </div>
+                <div>
+                  <button class="pay-btn" id="payBtn">Pay ₹499</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="slideshow" aria-live="polite">
+              <div class="slides" id="marketSlides"></div>
+              <div class="slide-controls">
+                <button class="sc-btn" data-target="prev" data-section="market">Prev</button>
+                <button class="sc-btn" data-target="next" data-section="market">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRONE CAMERA -->
+      <section class="feature" id="drone" aria-labelledby="droneTitle">
+        <div class="feature-grid">
+          <div>
+            <h3 id="droneTitle">Drone Camera Input & Field Analytics</h3>
+            <p class="desc">Our system supports high-resolution drone camera input to monitor crop health across large fields with exceptional accuracy.
+              The AI analyzes aerial images to detect stress, pest attacks, nutrient deficiencies, and irrigation issues much earlier than ground inspection.
+              Farmers receive color-coded field maps showing exactly which areas need attention, saving time and reducing unnecessary effort.
+              The feature works seamlessly with any modern agricultural drone, ensuring smooth data upload and real-time processing.</p>
+
+            <div style="margin-top:16px;">
+              <label style="font-weight:700;color:var(--green2)">Upload drone images / archive</label>
+              <div class="upload-box" id="droneUpload">
+                <p>High-resolution images or zipped datasets</p>
+                <label class="btn" for="droneFile">Choose file</label>
+                <input id="droneFile" type="file" accept="image/*,application/zip">
+                <div class="preview-grid" id="dronePreview"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="slideshow" aria-live="polite">
+              <div class="slides" id="droneSlides"></div>
+              <div class="slide-controls">
+                <button class="sc-btn" data-target="prev" data-section="drone">Prev</button>
+                <button class="sc-btn" data-target="next" data-section="drone">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- HELP SECTION -->
+  <section id="help" style="max-width:1180px;margin:36px auto;padding:24px;">
+    <div style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <div>
+        <h3 style="margin:0;color:var(--green2)">Need assistance?</h3>
+        <p style="color:var(--muted);margin-top:4px">Call: <strong>9925422552</strong> • Email: <strong>Agertech@gmail.com</strong> • WhatsApp: <strong>9922452252</strong></p>
+      </div>
+      <div>
+        <button class="cta" id="openLogin">Login / Sign up</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© <strong>AgriTech</strong> — Built for farmers. All rights reserved.</div>
+  </footer>
+
+  <!-- Modal (Login / Signup) -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-hidden="true">
+    <div class="modal" role="document" aria-labelledby="loginHead">
+      <h4 id="loginHead">Login or Create an account</h4>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px">Use your email or Google account to quickly sign up.</p>
+      <input id="emailInput" type="email" placeholder="Email address" aria-label="Email address">
+      <div style="height:12px"></div>
+      <button class="google-btn" id="googleSign">
+        <svg style="width:18px;height:18px" viewBox="0 0 533.5 544.3"><path fill="#4285F4" d="M533.5 278.4c0-17.4-1.5-34.1-4.4-50.4H272v95.5h147.3c-6.3 34-25.1 62.8-53.7 82.3v68h86.8c50.8-46.8 80.1-117 80.1-195.4z"/><path fill="#34A853" d="M272 544.3c72.7 0 133.9-23.9 178.5-65.1l-86.8-68c-24.1 16.1-55 25.6-91.7 25.6-70.5 0-130.3-47.6-151.6-111.6H32.7v69.9C77 482.6 167.4 544.3 272 544.3z"/><path fill="#FBBC05" d="M120.4 323.1c-10.4-31.2-10.4-64.8 0-96l-87.7-69.9C5.1 179 0 224.2 0 272s5.1 93 32.7 134.9l87.7-69.8z"/><path fill="#EA4335" d="M272 107.9c38.9 0 73.9 13.4 101.4 39.7l76.1-76.1C403.9 24.3 345.7 0 272 0 167.4 0 77 61.7 32.7 152.4l87.7 69.9C141.7 155.5 201.5 107.9 272 107.9z"/></svg>
+        Sign in with Google
+      </button>
+      <div style="height:10px"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button class="cta" id="loginContinue">Continue</button>
+        <button class="cta" id="closeModal" style="background:transparent;border:1px solid rgba(0,0,0,0.06);color:#fff">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Basic interactions ---------- */
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burgerBtn.addEventListener('click', () => {
+      mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Mobile open login
+    document.getElementById('openLoginMobile').addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+      mobileMenu.style.display = 'none';
+    });
+
+    // Modal
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    function openModal(){ modalBackdrop.style.display = 'flex'; modalBackdrop.setAttribute('aria-hidden','false'); }
+    function closeModal(){ modalBackdrop.style.display = 'none'; modalBackdrop.setAttribute('aria-hidden','true'); }
+    document.getElementById('openLogin').addEventListener('click', openModal);
+    document.getElementById('openLoginMobile').addEventListener('click', openModal);
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('loginContinue').addEventListener('click', () => {
+      const email = document.getElementById('emailInput').value.trim();
+      if(!email) { alert('Please enter an email to continue.'); return; }
+      alert('Thanks — (mock) account created for ' + email + '. (This is a demo flow.)');
+      closeModal();
+    });
+    document.getElementById('googleSign').addEventListener('click', () => {
+      alert('Mock Google sign-in started. (In a production site, this would redirect to Google OAuth.)');
+      closeModal();
+    });
+
+    // Smoothly close mobile menu when clicking anchor
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.style.display='none'));
+
+
+    /* ---------- Slideshows (fade) ---------- */
+    // Data: images given by user, organized per section
+    const slidesData = {
+      crop: [
+        "https://miro.medium.com/v2/resize:fit:828/1*r-jlj_w0EEHRK8TP0ARO3Q@2x.jpeg",
+        "https://farmonaut.com/wp-content/uploads/2024/09/1-748.jpg",
+        "https://www.frontiersin.org/files/Articles/1031748/fpls-13-1031748-HTML/image_m/fpls-13-1031748-g008.jpg",
+        "https://www.mdpi.com/ai/ai-02-00026/article_deploy/html/images/ai-02-00026-g001.png",
+        "https://repository-images.githubusercontent.com/317645690/188ca500-5505-11eb-8626-85965397097c",
+        "https://kj1bcdn.b-cdn.net/media/89060/e-nirog.jpg"
+      ],
+      irr: [
+        "https://img.freepik.com/premium-photo/enhancing-water-efficiency-agriculture-through-precision-irrigation-smart-farming-practices-concept-water-efficiency-agriculture-precision-irrigation-smart-farming-practices_918839-241516.jpg",
+        "https://hillmancurtis.com/wp-content/uploads/2023/03/canvas_conew2.jpg",
+        "https://miro.medium.com/v2/resize:fit:1133/0*dozuMwdcMD1B9UyR",
+        "https://miro.medium.com/v2/resize:fit:1017/1*2Namnu-gnguPc_jHZUByww.png"
+      ],
+      market: [
+        "https://d21aa2ghywi6oj.cloudfront.net/India_Agritech_Market_Trends_Copy_99ede2c191.webp",
+        "https://cdn.gminsights.com/image/rd/agriculture/agritech-platform-market-size-by-component-2024-2032.webp",
+        "https://www.imarcgroup.com/CKEditor/65ccaa9b-2e94-4759-a28d-50498e078cecindia-agritech-market-regional-.webp",
+        "https://d21aa2ghywi6oj.cloudfront.net/small_India_Agritech_Market_22eff008d2.webp"
+      ],
+      drone: [
+        "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=60",
+        "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=60",
+        "https://images.unsplash.com/photo-1499696019144-0b4b1b63d6f6?auto=format&fit=crop&w=1200&q=60"
+      ]
+    };
+
+    // populate slides
+    function mountSlides(sectionId, containerId){
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      const arr = slidesData[sectionId] || [];
+      arr.forEach((src, idx) => {
+        const s = document.createElement('div');
+        s.className = 'slide' + (idx===0 ? ' show':'' );
+        s.style.backgroundImage = `url('${src}')`;
+        s.innerHTML = `<div class="slide-overlay"></div><div class="caption">${sectionId.toUpperCase()} - ${idx+1}/${arr.length}</div>`;
+        container.appendChild(s);
+      });
+      // auto-advance
+      startAuto(sectionId, container);
+    }
+
+    // simple auto-advance and controls
+    const timers = {};
+    function startAuto(sectionId, container){
+      clearInterval(timers[sectionId]);
+      let current = 0;
+      const slides = container.querySelectorAll('.slide');
+      function show(i){
+        slides.forEach((s, idx) => s.classList.toggle('show', idx===i));
+      }
+      show(0);
+      timers[sectionId] = setInterval(() => {
+        current = (current+1) % slides.length;
+        show(current);
+      }, 4000);
+    }
+
+    // mount each
+    mountSlides('crop','cropSlides');
+    mountSlides('irr','irrSlides');
+    mountSlides('market','marketSlides');
+    mountSlides('drone','droneSlides');
+
+    // manual controls
+    document.querySelectorAll('.sc-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const dir = btn.dataset.target;
+        const section = btn.dataset.section;
+        const containerId = section === 'crop' ? 'cropSlides' : section === 'irr' ? 'irrSlides' : section === 'market' ? 'marketSlides' : 'droneSlides';
+        const container = document.getElementById(containerId);
+        const slides = container.querySelectorAll('.slide');
+        if(!slides.length) return;
+        let current = Array.from(slides).findIndex(s => s.classList.contains('show'));
+        if(current<0) current = 0;
+        if(dir === 'next'){ current = (current+1) % slides.length;}
+        else current = (current-1+slides.length) % slides.length;
+        slides.forEach((s,idx) => s.classList.toggle('show', idx===current));
+        // reset interval
+        clearInterval(timers[section]);
+        startAuto(section, container);
+      });
+    });
+
+    /* ---------- Upload previews ---------- */
+    function wireUpload(fileInputId, previewContainerId){
+      const inpt = document.getElementById(fileInputId);
+      const preview = document.getElementById(previewContainerId);
+      inpt.addEventListener('change', () => {
+        preview.innerHTML = '';
+        const files = Array.from(inpt.files).slice(0,6);
+        files.forEach(f => {
+          if(f.type.startsWith('image/')){
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(f);
+            img.onload = () => URL.revokeObjectURL(img.src);
+            preview.appendChild(img);
+          } else {
+            const box = document.createElement('div');
+            box.style.padding = '8px 12px';
+            box.style.borderRadius = '8px';
+            box.style.background = '#f0f0f0';
+            box.style.color = '#333';
+            box.textContent = f.name;
+            preview.appendChild(box);
+          }
+        });
+      });
+    }
+    wireUpload('cropFile','cropPreview');
+    wireUpload('irrFile','irrPreview');
+    wireUpload('droneFile','dronePreview');
+
+    // make upload labels clickable
+    document.querySelectorAll('.upload-box .btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const parent = e.target.closest('.upload-box');
+        const input = parent.querySelector('input[type=file]');
+        input.click();
+      });
+    });
+
+    /* ---------- Irrigation Timer (simple) ---------- */
+    let timerInterval = null;
+    let remainingSeconds = 0;
+    const timerInput = document.getElementById('timerInput');
+    const timerStart = document.getElementById('timerStart');
+    const timerPause = document.getElementById('timerPause');
+    const timerStatus = document.getElementById('timerStatus');
+
+    function updateTimerUI(){
+      const m = Math.floor(remainingSeconds/60);
+      const s = remainingSeconds % 60;
+      timerStatus.textContent = remainingSeconds > 0 ? `${m}m ${s}s remaining` : 'stopped';
+    }
+
+    timerStart.addEventListener('click', () => {
+      const minutes = parseInt(timerInput.value, 10);
+      if(isNaN(minutes) || minutes <= 0){ alert('Enter a valid minute value'); return; }
+      remainingSeconds = minutes * 60;
+      if(timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerUI();
+        if(remainingSeconds <= 0){ clearInterval(timerInterval); timerInterval = null; alert('Irrigation cycle complete (mock)'); updateTimerUI(); }
+      }, 1000);
+      updateTimerUI();
+      timerStatus.style.color = 'var(--green2)';
+    });
+
+    timerPause.addEventListener('click', () => {
+      if(timerInterval){ clearInterval(timerInterval); timerInterval = null; timerStatus.textContent = 'paused'; }
+      else { if(remainingSeconds>0){ timerInterval = setInterval(()=>{ remainingSeconds--; updateTimerUI(); if(remainingSeconds<=0){ clearInterval(timerInterval); timerInterval=null; alert('Irrigation cycle complete (mock)'); } },1000); } }
+    });
+
+    document.querySelectorAll('.timer .play[data-min]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        timerInput.value = btn.dataset.min;
+      });
+    });
+
+    /* ---------- Payment mock ---------- */
+    document.getElementById('payBtn').addEventListener('click', () => {
+      const confirmPay = confirm('Subscribe to Market Price Trend for ₹499 / month? (Mock payment)');
+      if(confirmPay){
+        alert('Payment successful (mock). You now have access to Market Price Trend.');
+      }
+    });
+
+    /* ---------- Small enhancements ---------- */
+    // dots on hero animate with slides
+    const heroDots = document.querySelectorAll('.dot');
+    let heroIndex = 0;
+    setInterval(() => {
+      heroDots.forEach((d, idx) => d.classList.toggle('active', idx===heroIndex));
+      heroIndex = (heroIndex+1) % heroDots.length;
+    }, 3500);
+
+    // accessibility: close modal on ESC
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') { closeModal(); mobileMenu.style.display='none'; }
+    });
+
+    // prevent accidental drag of images
+    document.querySelectorAll('img').forEach(i => i.draggable=false);
+  </script>
+</body>
+</html>
